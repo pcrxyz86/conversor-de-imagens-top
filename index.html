@@ -8,26 +8,25 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:linear-gradient(135deg,#0f0f0f 0%,#1e0033 100%);font-family:'Poppins',sans-serif;color:#fff;min-height:100vh;padding:14px}
+body{background:linear-gradient(135deg,#0f0f1a 0%,#1a2a3a 100%);font-family:'Poppins',sans-serif;color:#fff;min-height:100vh;padding:14px}
 .app{max-width:500px;margin:0 auto}
 h1{text-align:center;font-size:22px;margin:10px 0}
-h1 span{background:linear-gradient(90deg,#ff00ff,#00ffff);color:#000;padding:3px 10px;border-radius:20px;font-size:11px}
-.box{background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);border:2px solid rgba(255,0,255,0.2);border-radius:20px;padding:18px;margin-bottom:14px}
-.upload{border:3px dashed #ff00ff;border-radius:15px;padding:28px 10px;text-align:center;cursor:pointer;background:rgba(255,0,255,0.05)}
-.upload:active{background:rgba(255,0,255,0.15)}
+h1 span{background:linear-gradient(90deg,#3a86ff,#00b4d8);color:#fff;padding:3px 10px;border-radius:20px;font-size:11px}
+.box{background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);border:2px solid rgba(58,134,255,0.2);border-radius:20px;padding:18px;margin-bottom:14px}
+.upload{border:3px dashed #3a86ff;border-radius:15px;padding:28px 10px;text-align:center;cursor:pointer;background:rgba(58,134,255,0.05)}
+.upload:active{background:rgba(58,134,255,0.15)}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-label{font-size:11px;color:#ff88ff;margin-bottom:4px;display:block;font-weight:700}
+label{font-size:11px;color:#90e0ef;margin-bottom:4px;display:block;font-weight:700}
 select{width:100%;padding:12px;border-radius:10px;border:none;font-size:14px;font-weight:600;background:#fff;color:#222}
 .btn{width:100%;padding:16px;border:none;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px;font-family:'Poppins';transition:transform 0.1s}
 .btn:active{transform:scale(0.97)}
-.btn-add{background:linear-gradient(135deg,#7b2cbf,#5a189a);color:#fff;box-shadow:0 5px 0 #3c096c}
-.btn-convert{background:linear-gradient(135deg,#ff006e,#ff00ff);color:#fff;box-shadow:0 5px 0 #b0004e}
+.btn-convert{background:linear-gradient(135deg,#0077b6,#00b4d8);color:#fff;box-shadow:0 5px 0 #023e8a}
 .btn-save{background:linear-gradient(135deg,#00f5ff,#00ff88);color:#000;box-shadow:0 5px 0 #00b386}
-.status{text-align:center;background:rgba(0,0,0,0.5);padding:10px;border-radius:10px;margin-top:10px;font-size:12px;border:1px solid rgba(255,0,255,0.3)}
+.status{text-align:center;background:rgba(0,0,0,0.5);padding:10px;border-radius:10px;margin-top:10px;font-size:12px;border:1px solid rgba(58,134,255,0.3)}
 .progress{width:100%;height:10px;background:rgba(255,255,255,0.1);border-radius:5px;overflow:hidden;margin-top:10px}
-.bar{height:100%;width:0%;background:linear-gradient(90deg,#ff00ff,#00ffff);transition:width 0.2s}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,#3a86ff,#00b4d8);transition:width 0.2s}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.card{background:#000;border-radius:10px;overflow:hidden;border:1px solid rgba(255,0,255,0.2);position:relative}
+.card{background:#000;border-radius:10px;overflow:hidden;border:1px solid rgba(58,134,255,0.2);position:relative}
 .card img{width:100%;height:90px;object-fit:cover;display:block}
 .card span{display:block;font-size:8px;padding:3px;text-align:center;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ok{position:absolute;top:4px;right:4px;background:#00ff88;color:#000;width:18px;height:18px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:700}
@@ -36,7 +35,7 @@ select{width:100%;padding:12px;border-radius:10px;border:none;font-size:14px;fon
 </head>
 <body>
 <div class="app">
-<h1>CONVERSOR JPG <span>LOTE UNICO</span></h1>
+<h1>CONVERSOR JPG <span>LOTE ÚNICO</span></h1>
 
 <div class="box">
 <div class="upload" onclick="document.getElementById('fileInput').click()">
@@ -66,7 +65,6 @@ select{width:100%;padding:12px;border-radius:10px;border:none;font-size:14px;fon
 </div>
 </div>
 
-<button class="btn btn-add" onclick="document.getElementById('fileInput').click()">📂 GALERIA (+ VÁRIAS)</button>
 <button class="btn btn-convert" id="btnConv" onclick="converterTudo()" disabled>🔄 CONVERTER (<span id="cont">0</span>) PARA JPG</button>
 
 <div class="status" id="status">Nenhuma foto. Selecione várias.</div>
@@ -130,7 +128,6 @@ function calcularTamanho(w,h,modo){
   let maxW = modo==='1080' ? 1920 : modo==='4k' ? 3840 : 1280;
   let maxH = modo==='1080' ? 1080 : modo==='4k' ? 2160 : 720;
   
-  // Calcula proporção para encaixar no quadro (aumenta ou diminui mantendo aspect ratio)
   let ratio = Math.min(maxW / w, maxH / h);
   
   return {
